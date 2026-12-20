@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-en="Álvaro Ruiz Portfolio - Unity WebGL">Portafolio Álvaro Ruiz - Unity WebGL</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -506,14 +507,15 @@
 
   .presentacion .plataformas {
     display: grid;
-    grid-template-columns: repeat(2, var(--casilla));
+    grid-template-columns: repeat(2, minmax(0, var(--casilla)));
     justify-content: center;
     gap: 22px;
     margin: 20px 0 0;
   }
 
   .presentacion .plataforma-card {
-    width: var(--casilla);
+    width: 100%;
+    max-width: var(--casilla);
     box-sizing: border-box;
   }
 
@@ -1041,7 +1043,7 @@
              data-fotos='["Portafolio_Imagenes/Render_Geo-Vivo_png.png","Portafolio_Imagenes/GeoVivo2_png.png","Portafolio_Imagenes/GeoVivo3_png.png","Portafolio_Imagenes/GeoVivo4_png.png","Portafolio_Imagenes/GeoVivo5_png.png","Portafolio_Imagenes/GeoVivo6_png.png"]'>
           <div class="proyecto-encabezado">
             <h3>Geo-Vivo</h3>
-            <button type="button" class="ver-proyecto" data-enlace="Auratan.html" data-en="View project">Ver proyecto</button>
+            <button type="button" class="ver-proyecto" data-en="View project">Ver proyecto</button>
           </div>
           <img class="imagen-proyecto" src="Portafolio_Imagenes/Render_Geo-Vivo_png.png" alt="Render Geo-Vivo">
           <p data-en="Render of the Geo-Vivo being, designed for a VR Experience in Auratán. Based on soft architecture, this being comes to life through AlbedoX">Render de Ser Geo-Vivo diseñado para una Experiencia VR en Auratán. Basado en arquitectura blanda, este ser, cobra vida a base de AlbedoX </p>
@@ -1145,6 +1147,22 @@
         <h3>C#</h3>
         <p data-en="Basic Programming">Programacion Basica</p>
       </div>
+
+      <div class="plataforma-card">
+        <span class="icono-plataforma">
+        <img src="Portafolio_Imagenes/html_png.png" alt="Logo de HTML" data-en-alt="HTML logo">
+        </span>
+        <h3>HTML</h3>
+        <p data-en="Front-end web design. Page made by me.">Diseño web front end. Página hecha por mi persona.</p>
+      </div>
+
+      <div class="plataforma-card">
+        <span class="icono-plataforma">
+        <img src="Portafolio_Imagenes/meta_png.png" alt="Logo de Meta" data-en-alt="Meta logo">
+        </span>
+        <h3 data-en="Virtual Reality">Realidad Virtual</h3>
+        <p data-en="VR experience, use and design of games.">Experiencia con VR, uso y diseño de juegos.</p>
+      </div>
     </div>
 
     </div>
@@ -1164,7 +1182,8 @@
       <div class="burbujas-contacto">
         <a class="burbuja" href="https://www.linkedin.com/in/alvaro-ignacio-ruiz-flores-95747b277/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="Portafolio_Imagenes/LinkedIn_png.png" alt=""></a>
         <a class="burbuja" href="https://instagram.com/Alvorion.bb" target="_blank" rel="noopener" aria-label="Instagram"><img src="Portafolio_Imagenes/Insta_png.png" alt=""></a>
-        <a class="burbuja" href="mailto:Alvaroruizflores25@gmail.com" aria-label="Correo" data-en-aria-label="Email"><img src="Portafolio_Imagenes/Gmail_png.png" alt=""></a>
+        <a class="burbuja" href="mailto:alvaroruizflores25@gmail.com" aria-label="Correo" data-en-aria-label="Email"><img src="Portafolio_Imagenes/Gmail_png.png" alt=""></a>
+        <a class="burbuja" href="https://wa.me/56962649569" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="Portafolio_Imagenes/whatsapp_png.png" alt=""></a>
       </div>
     </div>
 
@@ -1194,8 +1213,8 @@
     </div>
 
     <div class="contactos-grid">
-      <a class="contacto-card" href="mailto:Alvaroruizflores25@gmail.com"
-         data-copiar="Alvaroruizflores25@gmail.com" title="Copiar correo" data-en-title="Copy email">
+      <a class="contacto-card" href="mailto:alvaroruizflores25@gmail.com"
+         title="Enviar correo" data-en-title="Send email">
         <span class="icono-contacto">
         <img src="Portafolio_Imagenes/Gmail_png.png" alt="Logo de Gmail" data-en-alt="Gmail logo">
         </span>
@@ -1272,12 +1291,7 @@
         return;
       }
 
-      tarjeta.querySelector('.ver-proyecto').addEventListener('click', (evento) => {
-        const destino = evento.currentTarget.dataset.enlace;
-        if (destino) {
-          window.location.href = destino;
-          return;
-        }
+      tarjeta.querySelector('.ver-proyecto').addEventListener('click', () => {
         abrirGaleria(fotosProyecto);
       });
     });
@@ -1364,33 +1378,6 @@
       } finally {
         recEnviar.disabled = false;
       }
-    });
-
-// COPIAR CORREO
-    document.querySelectorAll('[data-copiar]').forEach((tarjeta) => {
-      const etiqueta = tarjeta.lastElementChild;
-
-      tarjeta.addEventListener('click', async (evento) => {
-        evento.preventDefault();
-      const textoOriginal = etiqueta.innerHTML;
-        const texto = tarjeta.dataset.copiar;
-        let copiado = false;
-
-        try {
-          await navigator.clipboard.writeText(texto);
-          copiado = true;
-        } catch (error) {
-          const auxiliar = document.createElement('textarea');
-          auxiliar.value = texto;
-          document.body.appendChild(auxiliar);
-          auxiliar.select();
-          try { copiado = document.execCommand('copy'); } catch (e) { copiado = false; }
-          document.body.removeChild(auxiliar);
-        }
-
-        etiqueta.textContent = copiado ? tr('¡Copiado!', 'Copied!') : tr('No se pudo copiar', 'Could not copy');
-        setTimeout(() => { etiqueta.innerHTML = textoOriginal; }, 1800);
-      });
     });
 
 </script>
